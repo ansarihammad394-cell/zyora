@@ -7,21 +7,30 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
 body{background:#0b0b0b;color:#f5f5f5;text-align:center;min-height:100vh}
-header{padding:60px 20px;border-bottom:1px solid #262626}
+header{padding:50px 20px;border-bottom:1px solid #262626}
 .logo-img{width:170px;max-width:65%;height:auto;display:block;margin:0 auto 14px;border-radius:8px}
 .brand{font-size:2.8rem;letter-spacing:12px;color:#d4af37;font-weight:bold}
 .tagline{font-size:0.9rem;letter-spacing:5px;margin-top:10px;color:#cccccc}
 .cities{font-size:0.85rem;letter-spacing:6px;margin-top:8px;color:#d4af37}
-.insta-link{display:inline-block;margin-top:16px;padding:9px 20px;border:1px solid #d4af37;color:#d4af37;text-decoration:none;font-family:Arial,sans-serif;font-size:0.8rem;letter-spacing:2px;border-radius:4px}
-.hero{padding:50px 20px;max-width:680px;margin:0 auto}
+.header-btns{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.insta-link,.add-toggle-btn{display:inline-block;padding:10px 20px;border:1px solid #d4af37;color:#d4af37;background:transparent;text-decoration:none;font-family:Arial,sans-serif;font-size:0.8rem;letter-spacing:2px;border-radius:4px;cursor:pointer}
+.add-toggle-btn{background:#d4af37;color:#0b0b0b;font-weight:bold}
+.admin-panel{display:none;max-width:440px;margin:25px auto 0;background:#141414;border:1px solid #d4af37;padding:22px;border-radius:8px;text-align:left;font-family:Arial,sans-serif}
+.admin-panel h3{color:#d4af37;margin-bottom:14px;font-size:1rem;letter-spacing:2px;text-align:center}
+.admin-panel label{display:block;font-size:0.78rem;color:#bbbbbb;margin:10px 0 4px}
+.admin-panel input,.admin-panel textarea{width:100%;padding:10px;background:#0b0b0b;border:1px solid #333333;color:#ffffff;border-radius:4px;font-size:0.88rem}
+.admin-panel button{width:100%;margin-top:16px;padding:12px;background:#d4af37;color:#0b0b0b;border:none;font-weight:bold;letter-spacing:2px;border-radius:4px;cursor:pointer}
+.hero{padding:45px 20px 30px;max-width:680px;margin:0 auto}
 .hero h2{font-size:1.6rem;font-weight:normal;margin-bottom:14px;color:#ffffff}
 .hero p{font-family:Arial,sans-serif;color:#aaaaaa;line-height:1.6;font-size:0.95rem}
 .products{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding:20px;max-width:980px;margin:0 auto}
-.card{background:#141414;border:1px solid #2a2a2a;padding:28px 20px;width:280px;border-radius:6px}
+.card{background:#141414;border:1px solid #2a2a2a;padding:24px 20px;width:280px;border-radius:6px;position:relative}
+.prod-img{width:100%;height:190px;object-fit:cover;border-radius:4px;margin-bottom:14px}
 .card h3{color:#d4af37;letter-spacing:2px;margin-bottom:10px;font-size:1.15rem}
 .card p{font-family:Arial,sans-serif;font-size:0.85rem;color:#999999;margin-bottom:18px;line-height:1.5}
 .price{font-size:1.15rem;color:#ffffff;margin-bottom:18px;display:block;font-weight:bold}
 .btn{display:inline-block;padding:12px 22px;border:1px solid #d4af37;color:#d4af37;text-decoration:none;font-family:Arial,sans-serif;font-size:0.78rem;letter-spacing:2px;border-radius:4px}
+.del-btn{display:block;margin:12px auto 0;background:none;border:none;color:#777777;font-size:0.72rem;cursor:pointer;text-decoration:underline}
 footer{margin-top:50px;padding:25px 15px;border-top:1px solid #262626;font-family:Arial,sans-serif;font-size:0.78rem;color:#777777}
 </style>
 </head>
@@ -32,7 +41,25 @@ footer{margin-top:50px;padding:25px 15px;border-top:1px solid #262626;font-famil
 <div class="brand">ZYORA</div>
 <div class="tagline">LUXURY PERFUME</div>
 <div class="cities">PARIS &nbsp;|&nbsp; LONDON</div>
+<div class="header-btns">
 <a href="https://www.instagram.com/zyora_perfume.9/" target="_blank" class="insta-link">INSTAGRAM: @ZYORA_PERFUME.9</a>
+<button class="add-toggle-btn" onclick="toggleForm()">+ ADD PERFUME</button>
+</div>
+
+<div class="admin-panel" id="adminForm">
+<h3>ADD NEW PERFUME</h3>
+<label>Perfume Photo</label>
+<input type="file" id="pImg" accept="image/*">
+<label>Perfume Name</label>
+<input type="text" id="pName" placeholder="e.g. ROYAL AMBER">
+<label>Details / Notes</label>
+<textarea id="pDesc" rows="2" placeholder="e.g. Woody amber & vanilla, 100ml EDP"></textarea>
+<label>Price (₹)</label>
+<input type="text" id="pPrice" placeholder="e.g. ₹1,499">
+<label>Website Link (Khali chhodenge to WhatsApp link lagega)</label>
+<input type="url" id="pLink" placeholder="https://...">
+<button onclick="addPerfume()">ADD TO WEBSITE</button>
+</div>
 </header>
 
 <section class="hero">
@@ -40,7 +67,7 @@ footer{margin-top:50px;padding:25px 15px;border-top:1px solid #262626;font-famil
 <p>Crafted with rare botanicals and French perfumery expertise. Long-lasting luxury fragrances designed to leave an unforgettable impression.</p>
 </section>
 
-<section class="products">
+<section class="products" id="productList">
 <div class="card">
 <h3>NOIR OUD</h3>
 <p>Rich agarwood, amber, and warm spices. 100ml Eau De Parfum.</p>
@@ -59,13 +86,82 @@ footer{margin-top:50px;padding:25px 15px;border-top:1px solid #262626;font-famil
 <h3>SNIPER</h3>
 <p>Bold, sharp, and long-lasting signature fragrance.</p>
 <span class="price">₹1,399</span>
-<a href="https://wa.me/918652470566?text=Hi%20ZYORA,%20I%20want%20to%20order%20Sniper" class="btn">ORDER SNIPER ON WHATSAPP</a>
+<a href="https://wa.me/918652470566?text=Hi%20ZYORA,%20I%20want%20to%20order%20Sniper" class="btn">ORDER ON WHATSAPP</a>
 </div>
 </section>
 
 <footer>
 &copy; 2026 ZYORA LUXURY PERFUME | PARIS &bull; LONDON. All Rights Reserved.
 </footer>
+
+<script>
+function toggleForm(){
+  var f=document.getElementById('adminForm');
+  f.style.display=(f.style.display==='block')?'none':'block';
+}
+
+function renderCustom(){
+  var saved=JSON.parse(localStorage.getItem('zyora_custom')||'[]');
+  var list=document.getElementById('productList');
+  document.querySelectorAll('.custom-card').forEach(el=>el.remove());
+  saved.forEach(function(item,idx){
+    var card=document.createElement('div');
+    card.className='card custom-card';
+    var imgHtml=item.img?'<img src="'+item.img+'" class="prod-img">':'';
+    var btnText=item.customLink?'BUY / VIEW':'ORDER ON WHATSAPP';
+    card.innerHTML=imgHtml+
+      '<h3>'+item.name+'</h3>'+
+      '<p>'+item.desc+'</p>'+
+      '<span class="price">'+item.price+'</span>'+
+      '<a href="'+item.link+'" target="_blank" class="btn">'+btnText+'</a>'+
+      '<button class="del-btn" onclick="deletePerfume('+idx+')">Remove</button>';
+    list.appendChild(card);
+  });
+}
+
+function addPerfume(){
+  var name=document.getElementById('pName').value.trim();
+  var desc=document.getElementById('pDesc').value.trim();
+  var price=document.getElementById('pPrice').value.trim();
+  var linkInput=document.getElementById('pLink').value.trim();
+  var fileInput=document.getElementById('pImg');
+
+  if(!name||!price){alert('Please enter Perfume Name and Price');return;}
+  if(!price.startsWith('₹')) price='₹'+price;
+
+  var finalLink=linkInput?linkInput:('https://wa.me/918652470566?text=Hi%20ZYORA,%20I%20want%20to%20order%20'+encodeURIComponent(name));
+
+  var saveItem=function(imgData){
+    var saved=JSON.parse(localStorage.getItem('zyora_custom')||'[]');
+    saved.push({name:name.toUpperCase(),desc:desc,price:price,link:finalLink,customLink:!!linkInput,img:imgData});
+    localStorage.setItem('zyora_custom',JSON.stringify(saved));
+    document.getElementById('pName').value='';
+    document.getElementById('pDesc').value='';
+    document.getElementById('pPrice').value='';
+    document.getElementById('pLink').value='';
+    fileInput.value='';
+    toggleForm();
+    renderCustom();
+  };
+
+  if(fileInput.files&&fileInput.files[0]){
+    var reader=new FileReader();
+    reader.onload=function(e){saveItem(e.target.result);};
+    reader.readAsDataURL(fileInput.files[0]);
+  }else{
+    saveItem('');
+  }
+}
+
+function deletePerfume(idx){
+  var saved=JSON.parse(localStorage.getItem('zyora_custom')||'[]');
+  saved.splice(idx,1);
+  localStorage.setItem('zyora_custom',JSON.stringify(saved));
+  renderCustom();
+}
+
+renderCustom();
+</script>
 
 </body>
 </html>
